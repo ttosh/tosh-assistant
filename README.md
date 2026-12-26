@@ -77,6 +77,7 @@ AgentCore Memory with a semantic strategy (`/users/{actorId}/facts`) and an epis
 | `infra/case-api/` | Phase 1 case API Lambda (behind API Gateway) |
 | `infra/caseApi/`, `infra/case-interceptor-test/` | Phase 2 case Lambda and gateway interceptor |
 | `examples/grounding/` | `ApplyGuardrail` grounding-check payloads |
+| `tests/` | Unit tests for the identity and tenant checks |
 | `web/` | Browser chat client |
 
 ## Running it
@@ -91,9 +92,24 @@ agentcore deploy
 
 For the web client, copy `web/.env.example` to `web/.env.local`, fill it in, then run `npm install` and `npm run dev` in `web/`.
 
+## Tests
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r tests/requirements.txt
+.venv/bin/python -m pytest tests
+```
+
+The tests run without AWS. They sign real RS256 tokens with a throwaway key and cover the parts that carry the security argument:
+
+- a user from another tenant gets the same 404 as a missing case, on both case APIs
+- expired, wrongly signed, wrong-issuer, wrong-client and ID tokens are refused
+- the pre-token trigger fails closed when a user has no tenant
+- the gateway interceptor overwrites any `_user_token` the model tries to supply
+- the agent refuses a request whose token lacks the expected claims
+
 ## Known gaps
 
-- No automated tests. Behaviour was checked by hand with two test users in different companies, on every path.
+- The tests are unit tests only. End-to-end behaviour against deployed AWS resources was checked by hand, with two test users in different companies, on every path.
 - In phase 1 the forwarded user token is not audience-bound to the case API. Phase 2's token exchange is the answer to that; the main runtime has not been moved to it yet.
 - The runtime's execution role can read more of the token vault than it needs.
 - Memory can store a case status as a fact and repeat it later, after the real status has changed.
