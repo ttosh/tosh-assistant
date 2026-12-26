@@ -1,0 +1,5 @@
+[
+  {"text": {"text": "{\"case_id\":\"1002\",\"status\":\"Awaiting customer reply\"}", "qualifiers": ["grounding_source"]}},
+  {"text": {"text": "What is the status of case 1002?", "qualifiers": ["query"]}},
+  {"text": {"text": "The status of case 1002 is Awaiting customer reply.", "qualifiers": ["guard_content"]}}
+]

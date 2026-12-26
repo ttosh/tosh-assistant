@@ -1,0 +1,16 @@
+[
+  {
+    "name": "get-case-status",
+    "description": "Look up the current status of a case by its case ID. Use this when the user asks about the status or progress of a specific case.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "case_id": {
+          "type": "string",
+          "description": "The case ID, for example 1002"
+        }
+      },
+      "required": ["case_id"]
+    }
+  }
+]

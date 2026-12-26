@@ -1,0 +1,101 @@
+{
+  "name": "ToshAssistant",
+  "version": 2,
+  "managedBy": "CDK",
+  "runtimes": [
+    {
+      "name": "agent",
+      "modelProvider": "Bedrock",
+      "build": "CodeZip",
+      "entrypoint": "main.py",
+      "codeLocation": "app/agent",
+      "runtimeVersion": "PYTHON_3_14",
+      "envVars": [
+        {
+          "name": "CASE_API_URL",
+          "value": "https://YOUR_API_ID.execute-api.us-east-2.amazonaws.com"
+        },
+        {
+          "name": "ALLOWED_CLIENT_ID",
+          "value": "YOUR_USER_CLIENT_ID"
+        },
+        {
+          "name": "GUARDRAIL_ID",
+          "value": "YOUR_GUARDRAIL_ID"
+        },
+        {
+          "name": "GUARDRAIL_VERSION",
+          "value": "2"
+        }
+      ],
+      "protocol": "HTTP",
+      "requestHeaderAllowlist": [
+        "Authorization"
+      ],
+      "additionalPolicies": [
+        "policies/apply-guardrail.json"
+      ],
+      "authorizerType": "CUSTOM_JWT",
+      "authorizerConfiguration": {
+        "customJwtAuthorizer": {
+          "discoveryUrl": "https://cognito-idp.us-east-2.amazonaws.com/us-east-2_EXAMPLE/.well-known/openid-configuration",
+          "allowedClients": [
+            "YOUR_USER_CLIENT_ID"
+          ]
+        }
+      }
+    }
+  ],
+  "memories": [
+    {
+      "name": "agentMemory",
+      "eventExpiryDuration": 30,
+      "strategies": [
+        {
+          "type": "SEMANTIC",
+          "namespaceTemplates": [
+            "/users/{actorId}/facts"
+          ]
+        },
+        {
+          "type": "EPISODIC",
+          "namespaceTemplates": [
+            "/episodes/{actorId}/{sessionId}"
+          ],
+          "reflectionNamespaceTemplates": [
+            "/episodes/{actorId}"
+          ]
+        }
+      ]
+    }
+  ],
+  "knowledgeBases": [],
+  "credentials": [
+    {
+      "authorizerType": "OAuthCredentialProvider",
+      "name": "case-api-m2m",
+      "vendor": "CustomOauth2",
+      "clientId": "YOUR_M2M_CLIENT_ID",
+      "discoveryUrl": "https://cognito-idp.us-east-2.amazonaws.com/us-east-2_EXAMPLE/.well-known/openid-configuration",
+      "scopes": [
+        "case-api/read"
+      ]
+    }
+  ],
+  "evaluators": [],
+  "onlineEvalConfigs": [],
+  "agentCoreGateways": [
+    {
+      "name": "tosh-gateway",
+      "protocolType": "None",
+      "description": "Tosh Assistant tools",
+      "targets": [],
+      "authorizerType": "AWS_IAM",
+      "enableSemanticSearch": false,
+      "exceptionLevel": "NONE"
+    }
+  ],
+  "policyEngines": [],
+  "configBundles": [],
+  "harnesses": []
+}

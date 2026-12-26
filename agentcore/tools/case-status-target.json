@@ -1,0 +1,8 @@
+{
+  "name": "case-status",
+  "targetType": "lambdaFunctionArn",
+  "lambdaFunctionArn": {
+    "lambdaArn": "arn:aws:lambda:us-east-2:123456789012:function:get-case-status",
+    "toolSchemaFile": "tools/case-status.json"
+  }
+}
