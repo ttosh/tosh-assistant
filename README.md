@@ -103,3 +103,7 @@ For the web client, copy `web/.env.example` to `web/.env.local`, fill it in, the
 ## Stack
 
 Amazon Bedrock AgentCore (Runtime, Identity, Gateway, Memory), Bedrock Guardrails, Strands Agents, Amazon Cognito, API Gateway, Lambda, DynamoDB, Python, TypeScript, React, AWS CDK.
+
+## License
+
+[MIT](LICENSE)
