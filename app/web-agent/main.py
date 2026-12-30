@@ -26,7 +26,7 @@ DEFAULT_SYSTEM_PROMPT = (
     "You help users check the status of support cases. "
     "For any question about a case, always call the case lookup tool; never answer from earlier conversation. "
     "Report only what the tool returns. "
-    "If the tool finds no result, say only that no result was found for that case; don't guess why."
+    "If the tool finds no case, say only that no case was found; don't guess why."
 )
 AWS_REGION = os.environ.get("AWS_REGION", "us-east-2")
 GUARDRAIL_ID = os.environ["GUARDRAIL_ID"]

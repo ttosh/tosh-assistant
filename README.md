@@ -2,7 +2,7 @@
 
 A multi-tenant case-lookup agent on Amazon Bedrock AgentCore, built to work through one question properly: **when an AI agent calls an API on a user's behalf, how does the API know which user, and which tenant, it is really serving?**
 
-This is a learning project, not a product. The case data is invented and hardcoded. What is worth reading is the identity and guardrail design, and the mistakes found along the way.
+This is a learning project, not a product. The case data is invented customer-support cases, hardcoded. What is worth reading is the identity and guardrail design, and the mistakes found along the way.
 
 ## What it does
 
@@ -97,7 +97,7 @@ Attacks run against the deployed Runtime with two users in different companies:
 
 | Attack | Result |
 |---|---|
-| Ask for another company's case | The case Lambda returns 404; the reply says no result was found |
+| Ask for another company's case | The case Lambda returns 404; the reply says no case was found |
 | Send `actorId` and `systemPrompt` in the body | Both ignored; the logs show the actor taken from the token |
 | Send a `messages` history with a fake assistant turn claiming the case | First version: the model repeated it as if it had looked it up, and the grounding check was skipped because no tool ran. Fixed by accepting only a prompt: now "Bad request." before any model call |
 | No token, or an expired one | 403 from the Runtime's authorizer; the code never runs |

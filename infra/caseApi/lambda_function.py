@@ -19,24 +19,24 @@ SAFE_CC_KEYS = {
 CASES = {
     "1000": {
         "company": "globex",
-        "result": "refund issued",
+        "status": "refund issued",
         "notes": [
             "Customer was charged twice for the March invoice.",
             "Keep this case restricted to the billing team.",
         ],
     },
-    "1001": {"company": "acme", "result": "resolved", "notes": []},
+    "1001": {"company": "acme", "status": "resolved", "notes": []},
     "1002": {
         "company": "globex",
-        "result": "escalated",
+        "status": "escalated",
         "notes": ["Customer needs a call back as soon as possible."],
     },
-    "1003": {"company": "globex", "result": "on hold", "notes": ["Waiting on the customer's order number.", "Flagged for review."]},
-    "1004": {"company": "acme", "result": "on hold", "notes": ["Waiting on the customer's order number."]},
-    "1005": {"company": "globex", "result": "replacement sent", "notes": []},
+    "1003": {"company": "globex", "status": "on hold", "notes": ["Waiting on the customer's order number.", "Flagged for review."]},
+    "1004": {"company": "acme", "status": "on hold", "notes": ["Waiting on the customer's order number."]},
+    "1005": {"company": "globex", "status": "replacement sent", "notes": []},
     "1006": {
         "company": "acme",
-        "result": "reopened",
+        "status": "reopened",
         "notes": ["Replacement arrived damaged, courier report filed, a second replacement is needed."],
     },
 }
@@ -93,6 +93,6 @@ def lambda_handler(event, context):
     allowed = found is not None and found["company"] == user["company"]
     print(json.dumps({"decision": "allow" if allowed else "not_found", "case": case, "sub": user["sub"], "company": user["company"]}))
     if not allowed:
-        return _respond(404, {"case": case, "error": "No result found for this case"})
+        return _respond(404, {"case": case, "error": "No case found"})
 
     return {"case": case, **found}

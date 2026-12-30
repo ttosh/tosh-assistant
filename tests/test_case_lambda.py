@@ -19,7 +19,7 @@ def case_lambda(monkeypatch, trust_signing_key):
 def test_gateway_path_reads_the_token_from_the_injected_argument(case_lambda, make_token):
     result = case_lambda.lambda_handler({"case": "1000", "_user_token": make_token(company="globex")}, CONTEXT)
     assert result["case"] == "1000"
-    assert result["result"] == "refund issued"
+    assert result["status"] == "refund issued"
 
 
 def test_function_url_path_reads_the_token_from_the_authorization_header(case_lambda, make_token):
@@ -27,7 +27,7 @@ def test_function_url_path_reads_the_token_from_the_authorization_header(case_la
         "queryStringParameters": {"case": "1001"},
         "headers": {"authorization": f"Bearer {make_token(company='acme')}"},
     }
-    assert case_lambda.lambda_handler(event, CONTEXT)["result"] == "resolved"
+    assert case_lambda.lambda_handler(event, CONTEXT)["status"] == "resolved"
 
 
 def test_other_tenant_gets_the_same_answer_as_a_missing_case(case_lambda, make_token):
@@ -41,7 +41,7 @@ def test_other_tenant_gets_the_same_answer_as_a_missing_case(case_lambda, make_t
 
 def test_every_allowed_client_is_accepted(case_lambda, make_token):
     token = make_token(client_id="web-client", company="globex")
-    assert case_lambda.lambda_handler({"case": "1005", "_user_token": token}, CONTEXT)["result"] == "replacement sent"
+    assert case_lambda.lambda_handler({"case": "1005", "_user_token": token}, CONTEXT)["status"] == "replacement sent"
 
 
 @pytest.mark.parametrize(
