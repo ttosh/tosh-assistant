@@ -1,0 +1,14 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ApplyToshCaseAssistantGuardrail",
+      "Effect": "Allow",
+      "Action": "bedrock:ApplyGuardrail",
+      "Resource": [
+        "arn:aws:bedrock:us-east-2:123456789012:guardrail/YOUR_GUARDRAIL_ID",
+        "arn:aws:bedrock:*:123456789012:guardrail-profile/us.guardrail.v1:0"
+      ]
+    }
+  ]
+}

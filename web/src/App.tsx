@@ -1,13 +1,19 @@
 import { useState } from 'react'
 import { useAuth } from 'react-oidc-context'
 import Markdown from 'react-markdown'
-import { askHarness } from './harness'
+import { askAgent } from './agent'
 
 type Exchange = { id: string; question: string; segments: string[]; done: boolean; error?: string }
 
 export default function App() {
   const auth = useAuth()
-  const [sessionId] = useState(() => crypto.randomUUID())
+  const [sessionId] = useState(() => {
+    const saved = sessionStorage.getItem('sessionId')
+    if (saved) return saved
+    const id = crypto.randomUUID()
+    sessionStorage.setItem('sessionId', id)
+    return id
+  })
   const [question, setQuestion] = useState('')
   const [exchanges, setExchanges] = useState<Exchange[]>([])
   const busy = exchanges.some((x) => !x.done)
@@ -18,6 +24,7 @@ export default function App() {
 
   async function signOut() {
     await auth.removeUser()
+    sessionStorage.removeItem('sessionId')
     const params = new URLSearchParams({ client_id: import.meta.env.VITE_CLIENT_ID, logout_uri: window.location.origin + '/' })
     window.location.href = `https://${import.meta.env.VITE_COGNITO_DOMAIN}/logout?${params}`
   }
@@ -28,7 +35,7 @@ export default function App() {
     setQuestion('')
     setExchanges((list) => [{ id, question: q, segments: [], done: false }, ...list])
     try {
-      await askHarness(auth.user!.access_token, sessionId, q, {
+      await askAgent(auth.user!.access_token, sessionId, q, {
         onMessageStart: () => update(id, (x) => ({ ...x, segments: [...x.segments, ''] })),
         onText: (text) =>
           update(id, (x) => {
@@ -58,7 +65,7 @@ export default function App() {
     <div className="app">
       <div className="topbar">
         <span>Signed in as {auth.user?.profile['cognito:username'] as string}</span>
-         <button className="secondary" onClick={signOut}>Sign out</button>
+        <button className="secondary" onClick={signOut}>Sign out</button>
       </div>
 
       <form className="ask" onSubmit={(e) => { e.preventDefault(); ask() }}>

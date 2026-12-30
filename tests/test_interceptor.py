@@ -1,6 +1,6 @@
 from conftest import load
 
-interceptor = load("gateway_interceptor", "infra/case-interceptor-test/lambda_function.py")
+interceptor = load("gateway_interceptor", "infra/toshWebGatewayInterceptor/lambda_function.py")
 
 
 def gateway_event(method, arguments=None):
